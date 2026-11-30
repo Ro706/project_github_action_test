@@ -1,12 +1,25 @@
-import express from 'express'
 
-const app = express()
-const PORT = process.env.PORT ?? 8080
+import express from 'express';
 
-app.get('/',(req,res)=>{
-    return res.json({msg: "Hello from the server"})
-})
+const app = express();
 
-app.listen(PORT,()=>{
-    console.log(`server is up and running on PORT 127.0.0.1/${PORT}`);
-})
+// Middleware
+app.use(express.json());
+
+// Home API
+app.get('/', (req, res) => {
+    res.status(200).json({
+        success: true,
+        msg: 'Hello from the server'
+    });
+});
+
+// Health Check API
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        success: true,
+        status: 'Server is running'
+    });
+});
+
+export default app;
