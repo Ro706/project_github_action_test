@@ -8,5 +8,5 @@ app.get('/',(req,res)=>{
 })
 
 app.listen(PORT,()=>{
-    console.log(`server is up and running on PORT 127.0.0.1 `,PORT);
+    console.log(`server is up and running on PORT 127.0.0.1/${PORT}`);
 })
